@@ -1,0 +1,106 @@
+#include "PatientFileLoader.h"
+
+#include <fstream>
+#include <iomanip>
+#include <iostream>
+#include <sstream>
+#include <string>
+
+#include "Patient.h"
+#include "Vitals.h"
+
+using namespace std;
+
+const std::string Diagnosis::CORDYCEPS_BRAIN_INFECTION = "Cordyceps Brain Infection";
+const std::string Diagnosis::KEPRALS_SYNDROME = "Kepral’s Syndrome";
+const std::string Diagnosis::ANDROMEDA_STRAIN = "Andromeda Strain";
+
+std::vector<Patient*> PatientFileLoader::loadPatientFile(const std::string& file)
+{
+	vector<Patient*> patients{};
+
+    std::ifstream inFile(file);
+    if (inFile.is_open()) {
+
+        // establish a string to read each line and a vector of details found within each line
+        string line;
+        vector<string> loadedDetails;
+
+        // read through each line in the file
+        while (getline(inFile, line)) {
+            string detail("");
+            for (char& c : line) {
+
+                // seperate details by the distinct seperator characters
+                if (c != '|' && c != ';') {
+                    detail += c;
+                }
+
+                // if a seperator is read, push the detail into the loaded detail vector and reset
+                else {
+					loadedDetails.push_back(detail);
+                    detail = "";
+                }
+            }
+
+            // if the final detail has not been pushed, push to loaded detail vector
+            if (detail != "") {
+                loadedDetails.push_back(detail);
+			}
+        }
+
+        // patient name details are loaded into strings
+        string firstName = loadedDetails[0];
+		string lastName = loadedDetails[1];
+
+        // initialise a birthday from a string, as used in PatientDatabaseLoader.cpp
+		tm t{ };
+        std::istringstream ss(loadedDetails[2]);
+        ss >> std::get_time(&t, "%d-%m-%Y");
+
+        // a new patient is created using the loaded details
+		Patient* p = new Patient(firstName, lastName, t);
+
+        // checking the first letter of the loaded diagnosis, the matching diagnosis is added to the patient
+		switch (loadedDetails[3][0]) {
+            case 'C':
+				p->addDiagnosis(Diagnosis::CORDYCEPS_BRAIN_INFECTION);
+                break;
+		    case 'K':
+                p->addDiagnosis(Diagnosis::KEPRALS_SYNDROME);
+			    break;
+            case 'A':
+				p->addDiagnosis(Diagnosis::ANDROMEDA_STRAIN);
+                break;
+        }
+
+        // similarly to the details loading process, vitals are loaded by seperating details by the seperator characters
+        for (int i = 4; i < loadedDetails.size(); i++) {
+			string vitalDetail("");
+			vector<string> vitalDetails;
+            for ( char& c : loadedDetails[i]) {
+                if (c != ',') {
+					vitalDetail += c;
+                }
+                else {
+					vitalDetails.push_back(vitalDetail);
+					vitalDetail = "";
+                }
+			}
+
+            if (vitalDetail != "") {
+                vitalDetails.push_back(vitalDetail);
+            }
+
+			// a new vitals record is created using the loaded details and added to the patient
+			Vitals* v = new Vitals(
+                stof(vitalDetails[0]), 
+                stoi(vitalDetails[1]), 
+                stoi(vitalDetails[2]), 
+                stoi(vitalDetails[3])
+            );
+        }
+    }
+
+    return patients;
+}
