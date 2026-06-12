@@ -9,6 +9,9 @@
 #include "DatabaseToFileAdapter.h"
 #include "DatabaseAndFileLoader.h"
 #include "IPatientAlertCalculatorStrategy.h"
+#include "PACordycepsBrainInfectionStrategy.h"
+#include "PAKepralsSyndromeStrategy.h"
+#include "PAAndromedaStrainStrategy.h"
 #include "Vitals.h"
 
 #include "GPNotificationSystemFacade.h"
@@ -106,18 +109,25 @@ void PatientManagementSystem::addVitalsRecord()
 		Vitals* v = new Vitals(bodyTemperature, bloodPressure, heartRate, respitoryRate);
 		_patientLookup[pid]->addVitals(v);
 
-		// check new vitals against the patient's diagnosis
-		AlertLevel newAlertLevel;
+		// based on the patient's diagnosis, select a calculation strategy
+		IPatientAlertCalculatorStrategy* strategy = nullptr;
 		switch (_patientLookup[pid]->primaryDiagnosis().front()) {
 			case 'C':
-				newAlertLevel = IPatientAlertCalculatorStrategy::checkCordycepsBrainInfection(_patientLookup[pid]);
+				strategy = new PACordycepsBrainInfectionStrategy;
 				break;
 			case 'K':
-				newAlertLevel = IPatientAlertCalculatorStrategy::checkKepralsSyndrome(_patientLookup[pid]);
+				strategy = new PAKepralsSyndromeStrategy;
 				break;
 			case 'A':
-				newAlertLevel = IPatientAlertCalculatorStrategy::checkAndromedaStrain(_patientLookup[pid]);
+				strategy = new PAAndromedaStrainStrategy;
 				break;
+		}
+
+		// check new vitals againt the patient's diagnosis
+		AlertLevel newAlertLevel = strategy->calculateAlertLevel(_patientLookup[pid]);
+
+		if (newAlertLevel == AlertLevel::Red) {
+			cout << "yup again!!!!" << endl;
 		}
 	}
 	else {

@@ -143,6 +143,9 @@
     <ClCompile Include="DatabaseToFileAdapter.cpp" />
     <ClCompile Include="GPNotificationSystemFacade.cpp" />
     <ClCompile Include="HospitalAlertSystemFacade.cpp" />
+    <ClCompile Include="PAAndromedaStrainStrategy.cpp" />
+    <ClCompile Include="PACordycepsBrainInfectionStrategy.cpp" />
+    <ClCompile Include="PAKepralsSyndromeStrategy.cpp" />
     <ClCompile Include="Patient.cpp" />
     <ClCompile Include="IPatientAlertCalculatorStrategy.cpp" />
     <ClCompile Include="PatientDatabaseLoader.cpp" />
@@ -159,6 +162,9 @@
     <ClInclude Include="GPNotificationSystemFacade.h" />
     <ClInclude Include="HospitalAlertSystemFacade.h" />
     <ClInclude Include="IPatientAlertCalculatorStrategy.h" />
+    <ClInclude Include="PAAndromedaStrainStrategy.h" />
+    <ClInclude Include="PACordycepsBrainInfectionStrategy.h" />
+    <ClInclude Include="PAKepralsSyndromeStrategy.h" />
     <ClInclude Include="PatientAlertLevels.h" />
     <ClInclude Include="Patient.h" />
     <ClInclude Include="PatientDatabaseLoader.h" />

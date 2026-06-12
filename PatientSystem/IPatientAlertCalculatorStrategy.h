@@ -5,8 +5,6 @@
 class IPatientAlertCalculatorStrategy
 {
 public:
-	static AlertLevel checkCordycepsBrainInfection(Patient* patient);
-	static AlertLevel checkKepralsSyndrome(Patient* patient);
-	static AlertLevel checkAndromedaStrain(Patient* patient);
+	virtual AlertLevel calculateAlertLevel(Patient* patient) = 0;
 };
 
