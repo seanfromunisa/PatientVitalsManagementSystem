@@ -8,6 +8,7 @@
 #include "PatientDatabaseLoader.h"
 #include "DatabaseToFileAdapter.h"
 #include "DatabaseAndFileLoader.h"
+#include "PatientAlertCalculatorFacade.h"
 #include "Vitals.h"
 
 #include "GPNotificationSystemFacade.h"
@@ -104,6 +105,20 @@ void PatientManagementSystem::addVitalsRecord()
 
 		Vitals* v = new Vitals(bodyTemperature, bloodPressure, heartRate, respitoryRate);
 		_patientLookup[pid]->addVitals(v);
+
+		// check new vitals against the patient's diagnosis
+		AlertLevel newAlertLevel;
+		switch (_patientLookup[pid]->primaryDiagnosis().front()) {
+			case 'C':
+				newAlertLevel = PatientAlertCalculatorFacade::checkCordycepsBrainInfection(v);
+				break;
+			case 'K':
+				newAlertLevel = PatientAlertCalculatorFacade::checkKepralsSyndrome(_patientLookup[pid]->age(), v);
+				break;
+			case 'A':
+				newAlertLevel = PatientAlertCalculatorFacade::checkAndromedaStrain(v);
+				break;
+		}
 	}
 	else {
 		cout << "Patient not found" << endl;
