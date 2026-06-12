@@ -35,8 +35,8 @@ protected:
 	std::vector<Patient*> _patients;
 	std::map<std::string, Patient*> _patientLookup;
 
-	std::unique_ptr<HospitalAlertSystemFacade> _hospitalAlertSystem;
-	std::unique_ptr<GPNotificationSystemFacade> _gpNotificationSystem;
+	HospitalAlertSystemFacade* _hospitalAlertSystem;
+	GPNotificationSystemFacade* _gpNotificationSystem;
 
 	std::unique_ptr<AbstractPatientDatabaseLoader> _patientDatabaseLoader;
 

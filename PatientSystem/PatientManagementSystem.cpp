@@ -22,8 +22,8 @@ using namespace std;
 
 PatientManagementSystem::PatientManagementSystem() :
 	_patientDatabaseLoader(std::make_unique<DatabaseAndFileLoader>()),
-	_hospitalAlertSystem(std::make_unique<HospitalAlertSystemFacade>()),
-	_gpNotificationSystem(std::make_unique<GPNotificationSystemFacade>())
+	_hospitalAlertSystem(new HospitalAlertSystemFacade),
+	_gpNotificationSystem(new GPNotificationSystemFacade)
 {
 	_patientDatabaseLoader->initialiseConnection();
 }
@@ -46,7 +46,9 @@ void PatientManagementSystem::init()
 	}
 
 	for (Patient* p : _patients) {
-		// TODO: do any processing you need here
+		// add hospital and GP as subscribers to each patient to be notified if their alert level changes
+		p->addAlertSubscriber(_hospitalAlertSystem);
+		p->addAlertSubscriber(_gpNotificationSystem);
 	}
 }
 
@@ -77,6 +79,8 @@ void PatientManagementSystem::run()
 			break;
 		case 3:
 			running = false;
+			delete _hospitalAlertSystem;
+			delete _gpNotificationSystem;
 			break;
 		}
 	}
@@ -126,9 +130,13 @@ void PatientManagementSystem::addVitalsRecord()
 		// check new vitals againt the patient's diagnosis
 		AlertLevel newAlertLevel = strategy->calculateAlertLevel(_patientLookup[pid]);
 
-		if (newAlertLevel == AlertLevel::Red) {
-			cout << "yup again!!!!" << endl;
+		// if the alert level has changed, set the new alert level
+		if (newAlertLevel != _patientLookup[pid]->alertLevel()) {
+			_patientLookup[pid]->setAlertLevel(newAlertLevel);
 		}
+
+		// clean-up strategy pointer
+		delete strategy;
 	}
 	else {
 		cout << "Patient not found" << endl;

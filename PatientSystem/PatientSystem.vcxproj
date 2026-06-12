@@ -139,6 +139,7 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AlertSubscriber.cpp" />
     <ClCompile Include="DatabaseAndFileLoader.cpp" />
     <ClCompile Include="DatabaseToFileAdapter.cpp" />
     <ClCompile Include="GPNotificationSystemFacade.cpp" />
@@ -157,6 +158,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AbstractPatientDatabaseLoader.h" />
+    <ClInclude Include="AlertSubscriber.h" />
     <ClInclude Include="DatabaseAndFileLoader.h" />
     <ClInclude Include="DatabaseToFileAdapter.h" />
     <ClInclude Include="GPNotificationSystemFacade.h" />

@@ -96,4 +96,14 @@ void Patient::setAlertLevel(AlertLevel level)
 		}
 		cout << endl;
 	}
+
+	// notify all subscribers of the alert level change
+	for (auto sub : _alertSubscribers) {
+		sub->levelHasChanged(this);
+	}
+}
+
+void Patient::addAlertSubscriber(AlertSubscriber* subscriber)
+{
+	_alertSubscribers.push_back(subscriber);
 }

@@ -2,9 +2,11 @@
 #include "Person.h"
 
 #include <memory>
+#include <list>
 #include <vector>
 
 #include "PatientAlertLevels.h"
+#include "AlertSubscriber.h"
 
 
 // forward declare classes
@@ -47,11 +49,15 @@ public:
 	void setAlertLevel(AlertLevel level);
 	const AlertLevel alertLevel() const { return _alertLevel; }
 
+	// add a subscriber to list to be notified when the patient's alert level changes
+	void addAlertSubscriber(AlertSubscriber* subscriber);
+
 protected:
 	std::vector<std::string> _diagnosis;
 	std::vector<const Vitals*> _vitals;
 	AlertLevel _alertLevel;
-
+	std::list<AlertSubscriber*> _alertSubscribers;
+	
 	friend std::ostream& operator<<(std::ostream& os, const Patient& p);
 };
 
