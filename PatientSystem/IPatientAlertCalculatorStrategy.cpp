@@ -1,33 +1,49 @@
 #include "IPatientAlertCalculatorStrategy.h"
 
-AlertLevel IPatientAlertCalculatorStrategy::checkCordycepsBrainInfection(Vitals* v)
+AlertLevel IPatientAlertCalculatorStrategy::checkCordycepsBrainInfection(Patient* patient)
 {
-    if (v->RR() > 20 && v->RR() <= 30) {
+    int RR = patient->vitals().back()->RR();
+    if (RR > 20 && RR <= 30) {
         return AlertLevel::Yellow;
     }
-    else if (v->RR() > 30 && v->RR() <= 40) {
+    else if (RR > 30 && RR <= 40) {
         return AlertLevel::Orange;
     }
-    else if (v->RR() > 40) {
+    else if (RR > 40) {
         return AlertLevel::Red;
     }
     else {
-        return AlertLevel::Green;
+        return patient->alertLevel();
 	}
 }
 
-AlertLevel IPatientAlertCalculatorStrategy::checkKepralsSyndrome(int age, Vitals* v)
+AlertLevel IPatientAlertCalculatorStrategy::checkKepralsSyndrome(Patient* patient)
 {
-    if (age < 12 && v->HR() > 120) {
+    int HR = patient->vitals().back()->HR();
+    if (patient->age() < 12 && HR > 120) {
         return AlertLevel::Red;
     }
-    else if (age >= 12 && v->HR() > 100) {
+    else if (patient->age() >= 12 && HR > 100) {
         return AlertLevel::Orange;
 	}
-    return AlertLevel();
+    else {
+        return patient->alertLevel();
+    }
 }
 
-AlertLevel IPatientAlertCalculatorStrategy::checkAndromedaStrain(Vitals*)
+AlertLevel IPatientAlertCalculatorStrategy::checkAndromedaStrain(Patient* patient)
 {
-    return AlertLevel();
+    int BP = patient->vitals().back()->BP();
+    if (BP > 110 && BP <= 130) {
+        return AlertLevel::Yellow;
+    }
+    else if (BP > 130 && BP <= 140) {
+        return AlertLevel::Orange;
+    }
+    else if (BP > 140) {
+        return AlertLevel::Red;
+    }
+    else {
+        return patient->alertLevel();
+    }
 }

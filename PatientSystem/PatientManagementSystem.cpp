@@ -110,13 +110,13 @@ void PatientManagementSystem::addVitalsRecord()
 		AlertLevel newAlertLevel;
 		switch (_patientLookup[pid]->primaryDiagnosis().front()) {
 			case 'C':
-				newAlertLevel = IPatientAlertCalculatorStrategy::checkCordycepsBrainInfection(v);
+				newAlertLevel = IPatientAlertCalculatorStrategy::checkCordycepsBrainInfection(_patientLookup[pid]);
 				break;
 			case 'K':
-				newAlertLevel = IPatientAlertCalculatorStrategy::checkKepralsSyndrome(_patientLookup[pid]->age(), v);
+				newAlertLevel = IPatientAlertCalculatorStrategy::checkKepralsSyndrome(_patientLookup[pid]);
 				break;
 			case 'A':
-				newAlertLevel = IPatientAlertCalculatorStrategy::checkAndromedaStrain(v);
+				newAlertLevel = IPatientAlertCalculatorStrategy::checkAndromedaStrain(_patientLookup[pid]);
 				break;
 		}
 	}
