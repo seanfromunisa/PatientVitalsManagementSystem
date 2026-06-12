@@ -99,6 +99,8 @@ std::vector<Patient*> PatientFileLoader::loadPatientFile(const std::string& file
                 stoi(vitalDetails[2]), 
                 stoi(vitalDetails[3])
             );
+
+			p->addVitals(v);
         }
     }
 
