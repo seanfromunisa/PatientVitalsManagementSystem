@@ -46,9 +46,24 @@ std::vector<Patient*> PatientFileLoader::loadPatientFile(const std::string& file
                 loadedDetails.push_back(detail);
 			}
 
-            // patient name details are loaded into strings
-            string firstName = loadedDetails[0];
-            string lastName = loadedDetails[1];
+			// patient first and last name are seperated and loaded into strings
+            string firstName;
+			string lastName;
+            string patientNames("");
+
+			// go through the patient name, one character at a time, declaring the last name at the comma
+            for (char& c : loadedDetails[1]) {
+                if (c != ',') {
+                    patientNames += c;
+                }
+                else {
+					lastName = patientNames;
+					patientNames = "";
+                }
+			}
+
+			// the remaining string is the first name
+            firstName = patientNames;
 
             // initialise a birthday from a string, as used in PatientDatabaseLoader.cpp
             tm t{ };
