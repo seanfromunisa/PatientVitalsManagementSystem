@@ -2,7 +2,7 @@
 #include "Vitals.h"
 #include "PatientAlertLevels.h"
 
-class PatientAlertCalculatorFacade
+class IPatientAlertCalculatorStrategy
 {
 public:
 	static AlertLevel checkCordycepsBrainInfection(Vitals* v);

@@ -8,7 +8,7 @@
 #include "PatientDatabaseLoader.h"
 #include "DatabaseToFileAdapter.h"
 #include "DatabaseAndFileLoader.h"
-#include "PatientAlertCalculatorFacade.h"
+#include "IPatientAlertCalculatorStrategy.h"
 #include "Vitals.h"
 
 #include "GPNotificationSystemFacade.h"
@@ -110,13 +110,13 @@ void PatientManagementSystem::addVitalsRecord()
 		AlertLevel newAlertLevel;
 		switch (_patientLookup[pid]->primaryDiagnosis().front()) {
 			case 'C':
-				newAlertLevel = PatientAlertCalculatorFacade::checkCordycepsBrainInfection(v);
+				newAlertLevel = IPatientAlertCalculatorStrategy::checkCordycepsBrainInfection(v);
 				break;
 			case 'K':
-				newAlertLevel = PatientAlertCalculatorFacade::checkKepralsSyndrome(_patientLookup[pid]->age(), v);
+				newAlertLevel = IPatientAlertCalculatorStrategy::checkKepralsSyndrome(_patientLookup[pid]->age(), v);
 				break;
 			case 'A':
-				newAlertLevel = PatientAlertCalculatorFacade::checkAndromedaStrain(v);
+				newAlertLevel = IPatientAlertCalculatorStrategy::checkAndromedaStrain(v);
 				break;
 		}
 	}
