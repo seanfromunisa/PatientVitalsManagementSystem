@@ -18,12 +18,14 @@ std::vector<Patient*> PatientFileLoader::loadPatientFile(const std::string& file
     std::ifstream inFile(file);
     if (inFile.is_open()) {
 
-        // establish a string to read each line and a vector of details found within each line
+        // establish a string to read each line
         string line;
-        vector<string> loadedDetails;
 
         // read through each line in the file
         while (getline(inFile, line)) {
+
+            // establish a vector of patient details and a string to load each detail into, for each patient
+            vector<string> loadedDetails;
             string detail("");
             for (char& c : line) {
 
@@ -43,64 +45,64 @@ std::vector<Patient*> PatientFileLoader::loadPatientFile(const std::string& file
             if (detail != "") {
                 loadedDetails.push_back(detail);
 			}
-        }
 
-        // patient name details are loaded into strings
-        string firstName = loadedDetails[0];
-		string lastName = loadedDetails[1];
+            // patient name details are loaded into strings
+            string firstName = loadedDetails[0];
+            string lastName = loadedDetails[1];
 
-        // initialise a birthday from a string, as used in PatientDatabaseLoader.cpp
-		tm t{ };
-        std::istringstream ss(loadedDetails[2]);
-        ss >> std::get_time(&t, "%d-%m-%Y");
+            // initialise a birthday from a string, as used in PatientDatabaseLoader.cpp
+            tm t{ };
+            std::istringstream ss(loadedDetails[2]);
+            ss >> std::get_time(&t, "%d-%m-%Y");
 
-        // a new patient is created using the loaded details
-		Patient* p = new Patient(firstName, lastName, t);
+            // a new patient is created using the loaded details
+            Patient* p = new Patient(firstName, lastName, t);
 
-        // checking the first letter of the loaded diagnosis, the matching diagnosis is added to the patient
-		switch (loadedDetails[3][0]) {
+            // checking the first letter of the loaded diagnosis, the matching diagnosis is added to the patient
+            switch (loadedDetails[3][0]) {
             case 'C':
-				p->addDiagnosis(Diagnosis::CORDYCEPS_BRAIN_INFECTION);
+                p->addDiagnosis(Diagnosis::CORDYCEPS_BRAIN_INFECTION);
                 break;
-		    case 'K':
+            case 'K':
                 p->addDiagnosis(Diagnosis::KEPRALS_SYNDROME);
-			    break;
-            case 'A':
-				p->addDiagnosis(Diagnosis::ANDROMEDA_STRAIN);
                 break;
-        }
-
-        // similarly to the details loading process, vitals are loaded by seperating details by the seperator characters
-        for (int i = 4; i < loadedDetails.size(); i++) {
-			string vitalDetail("");
-			vector<string> vitalDetails;
-            for ( char& c : loadedDetails[i]) {
-                if (c != ',') {
-					vitalDetail += c;
-                }
-                else {
-					vitalDetails.push_back(vitalDetail);
-					vitalDetail = "";
-                }
-			}
-
-            if (vitalDetail != "") {
-                vitalDetails.push_back(vitalDetail);
+            case 'A':
+                p->addDiagnosis(Diagnosis::ANDROMEDA_STRAIN);
+                break;
             }
 
-			// a new vitals record is created using the loaded details and added to the patient
-			Vitals* v = new Vitals(
-                stof(vitalDetails[0]), 
-                stoi(vitalDetails[1]), 
-                stoi(vitalDetails[2]), 
-                stoi(vitalDetails[3])
-            );
+            // similarly to the details loading process, vitals are loaded by seperating details by the seperator characters
+            for (int i = 4; i < loadedDetails.size(); i++) {
+                string vitalDetail("");
+                vector<string> vitalDetails;
+                for (char& c : loadedDetails[i]) {
+                    if (c != ',') {
+                        vitalDetail += c;
+                    }
+                    else {
+                        vitalDetails.push_back(vitalDetail);
+                        vitalDetail = "";
+                    }
+                }
 
-			p->addVitals(v);
+                if (vitalDetail != "") {
+                    vitalDetails.push_back(vitalDetail);
+                }
+
+                // a new vitals record is created using the loaded details and added to the patient
+                Vitals* v = new Vitals(
+                    stof(vitalDetails[0]),
+                    stoi(vitalDetails[1]),
+                    stoi(vitalDetails[2]),
+                    stoi(vitalDetails[3])
+                );
+
+                p->addVitals(v);
+            }
+
+            // the patient is added to the patients vector
+            patients.push_back(p);
         }
-
-        // the patient is added to the patients vector
-		patients.push_back(p);
     }
 
     return patients;
