@@ -11,10 +11,6 @@
 
 using namespace std;
 
-const std::string Diagnosis::CORDYCEPS_BRAIN_INFECTION = "Cordyceps Brain Infection";
-const std::string Diagnosis::KEPRALS_SYNDROME = "Kepral’s Syndrome";
-const std::string Diagnosis::ANDROMEDA_STRAIN = "Andromeda Strain";
-
 std::vector<Patient*> PatientFileLoader::loadPatientFile(const std::string& file)
 {
 	vector<Patient*> patients{};
@@ -102,6 +98,9 @@ std::vector<Patient*> PatientFileLoader::loadPatientFile(const std::string& file
 
 			p->addVitals(v);
         }
+
+        // the patient is added to the patients vector
+		patients.push_back(p);
     }
 
     return patients;
